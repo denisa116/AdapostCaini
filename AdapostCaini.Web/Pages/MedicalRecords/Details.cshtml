@@ -1,0 +1,35 @@
+﻿@page
+@model AdapostCaini.Web.Pages.MedicalRecords.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>MedicalRecord</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Visit Date</dt>
+        <dd class="col-sm-10">@Model.MedicalRecord.VisitDate</dd>
+
+        <dt class="col-sm-2">Procedure</dt>
+        <dd class="col-sm-10">@Model.MedicalRecord.Procedure</dd>
+
+        <dt class="col-sm-2">Vet Name</dt>
+        <dd class="col-sm-10">@Model.MedicalRecord.VetName</dd>
+
+        <dt class="col-sm-2">Dog</dt>
+        <dd class="col-sm-10">@Model.MedicalRecord.Dog?.Name</dd>
+    </dl>
+</div>
+
+<div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="./Edit" asp-route-id="@Model.MedicalRecord.ID">Edit</a>
+        <text> | </text>
+    }
+    <a asp-page="./Index">Back to List</a>
+</div>

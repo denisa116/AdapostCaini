@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdapostCaini.Maui.Pages.Adoptions.AdoptionEditPage"
+             Title="Editare adopție">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Border BackgroundColor="{StaticResource Card}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Detalii adopție"
+                           FontAttributes="Bold"
+                           FontSize="18" />
+                    <Label Text="Alege câinele din listă. La Save se programează notificarea cu 1 zi înainte."
+                           TextColor="{StaticResource Muted}"
+                           FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource Card}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Câine" TextColor="{StaticResource Muted}" />
+                    <Picker x:Name="DogPicker"
+                            Title="Selectează câinele"
+                            ItemDisplayBinding="{Binding Name}" />
+
+                    <Label Text="Data adopției" TextColor="{StaticResource Muted}" />
+                    <DatePicker x:Name="AdoptionDatePicker" />
+
+                    <Label Text="Observații" TextColor="{StaticResource Muted}" />
+                    <Entry x:Name="NotesEntry"
+                           Placeholder="ex: confirmare telefonică"
+                           Text="{Binding Notes}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Text="Save"
+                                Style="{StaticResource AccentButton}"
+                                Clicked="OnSaveClicked" />
+
+                        <Button Grid.Column="1"
+                                Text="Delete"
+                                Style="{StaticResource DangerButton}"
+                                Clicked="OnDeleteClicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

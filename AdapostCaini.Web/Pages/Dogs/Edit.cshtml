@@ -1,0 +1,72 @@
+﻿@page
+@model AdapostCaini.Web.Pages.Dogs.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Dog</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Dog.ID" />
+
+            <div class="form-group">
+                <label asp-for="Dog.Name" class="control-label"></label>
+                <input asp-for="Dog.Name" class="form-control" />
+                <span asp-validation-for="Dog.Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Dog.Age" class="control-label"></label>
+                <input asp-for="Dog.Age" class="form-control" />
+                <span asp-validation-for="Dog.Age" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Dog.ArrivalDate" class="control-label"></label>
+                <input asp-for="Dog.ArrivalDate" class="form-control" />
+                <span asp-validation-for="Dog.ArrivalDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Dog.Status" class="control-label"></label>
+                <select asp-for="Dog.Status" class="form-control"
+                        asp-items="Html.GetEnumSelectList<AdapostCaini.Web.Models.DogStatus>()">
+                </select>
+                <span asp-validation-for="Dog.Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Dog.BreedID" class="control-label"></label>
+                <select asp-for="Dog.BreedID" class="form-control" asp-items="ViewBag.BreedID">
+                    <option value="">-- select breed --</option>
+                </select>
+                <span asp-validation-for="Dog.BreedID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Dog.CageID" class="control-label"></label>
+                <select asp-for="Dog.CageID" class="form-control" asp-items="ViewBag.CageID">
+                    <option value="">-- select cage --</option>
+                </select>
+                <span asp-validation-for="Dog.CageID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-2">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

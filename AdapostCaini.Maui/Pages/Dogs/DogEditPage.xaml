@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdapostCaini.Maui.Pages.Dogs.DogEditPage"
+             Title="Editare câine">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Border BackgroundColor="{StaticResource Card}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Detalii câine"
+                           FontAttributes="Bold"
+                           FontSize="18" />
+                    <Label Text="Completează câmpurile și apasă Save."
+                           TextColor="{StaticResource Muted}"
+                           FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource Card}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Nume" TextColor="{StaticResource Muted}" />
+                    <Entry x:Name="NameEntry"
+                           Text="{Binding Name}"
+                           Placeholder="ex: Rex" />
+
+                    <Label Text="Vârstă (0..30)" TextColor="{StaticResource Muted}" />
+                    <Entry x:Name="AgeEntry"
+                           Text="{Binding Age}"
+                           Placeholder="ex: 5"
+                           Keyboard="Numeric" />
+
+                    <Label Text="Data sosirii" TextColor="{StaticResource Muted}" />
+                    <DatePicker Date="{Binding ArrivalDate}" />
+
+                    <Label Text="Status (0=Disponibil, 1=Adoptat)" TextColor="{StaticResource Muted}" />
+                    <Entry x:Name="StatusEntry"
+                           Text="{Binding Status}"
+                           Placeholder="0 sau 1"
+                           Keyboard="Numeric" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Text="Save"
+                                Style="{StaticResource AccentButton}"
+                                Clicked="OnSaveClicked" />
+
+                        <Button Grid.Column="1"
+                                Text="Delete"
+                                Style="{StaticResource DangerButton}"
+                                Clicked="OnDeleteClicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

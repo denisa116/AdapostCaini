@@ -1,0 +1,76 @@
+﻿@page
+@model AdapostCaini.Web.Pages.Dogs.IndexModel
+
+@{
+    ViewData["Title"] = "Dogs";
+}
+
+<h1>Dogs</h1>
+
+<!-- FILTRE -->
+<form method="get" class="mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Breed</label>
+            <select class="form-select" asp-for="BreedID" asp-items="Model.BreedList">
+                <option value="">-- All breeds --</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-check mt-4">
+                <input class="form-check-input" asp-for="OnlyAvailable" />
+                <label class="form-check-label" asp-for="OnlyAvailable">Show only available</label>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Apply</button>
+            <a class="btn btn-secondary" asp-page="./Index">Reset</a>
+        </div>
+    </div>
+</form>
+
+<p>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="Create">Create New</a>
+    }
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Dog[0].Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Dog[0].Age)</th>
+            <th>@Html.DisplayNameFor(model => model.Dog[0].ArrivalDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Dog[0].Status)</th>
+            <th>Breed</th>
+            <th>Cage</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Dog)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Age)</td>
+                <td>@Html.DisplayFor(modelItem => item.ArrivalDate)</td>
+                <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                <td>@(item.Breed != null ? item.Breed.Name : "")</td>
+                <td>@(item.Cage != null ? item.Cage.Code : "")</td>
+                <td>
+                    <a asp-page="./Details" asp-route-id="@item.ID">Details</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <text> | </text>
+                        <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a>
+                        <text> | </text>
+                        <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

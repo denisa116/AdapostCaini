@@ -1,0 +1,40 @@
+﻿@page
+@model AdapostCaini.Web.Pages.MedicalRecords.IndexModel
+
+@{
+    ViewData["Title"] = "Medical Records";
+}
+
+<h1>Medical Records</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.MedicalRecord[0].VisitDate)</th>
+            <th>@Html.DisplayNameFor(model => model.MedicalRecord[0].Procedure)</th>
+            <th>@Html.DisplayNameFor(model => model.MedicalRecord[0].VetName)</th>
+            <th>Dog</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.MedicalRecord)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.VisitDate)</td>
+                <td>@Html.DisplayFor(modelItem => item.Procedure)</td>
+                <td>@Html.DisplayFor(modelItem => item.VetName)</td>
+                <td>@(item.Dog != null ? item.Dog.Name : "")</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

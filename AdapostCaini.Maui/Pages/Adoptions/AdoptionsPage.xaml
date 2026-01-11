@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdapostCaini.Maui.Pages.Adoptions.AdoptionsPage"
+             Title="Adopții">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Clicked="OnAddClicked"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="20" RowDefinitions="Auto,*" RowSpacing="14">
+
+        <Border BackgroundColor="{StaticResource Card}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="16">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="🏡 Adopții"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+                <Label Text="CRUD adopții + notificare cu 1 zi înainte (la Save). Tap pentru edit."
+                       TextColor="{StaticResource Muted}"
+                       FontSize="13"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView Grid.Row="1"
+                        x:Name="AdoptionsCollection"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="{StaticResource Card}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 18"
+                            Padding="16"
+                            Margin="0,0,0,12">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="6">
+
+                            <Label Text="{Binding AdoptionDate, StringFormat='Data: {0:yyyy-MM-dd}'}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"/>
+
+                            <Border Grid.Column="1"
+                                    BackgroundColor="{StaticResource Surface}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 999"
+                                    Padding="10,6">
+                                <Label Text="{Binding ID, StringFormat='ID: {0}'}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource Muted}"/>
+                            </Border>
+
+                            <Label Grid.Row="1"
+                                   Text="{Binding DogID, StringFormat='DogID: {0}'}"
+                                   TextColor="{StaticResource Muted}"
+                                   FontSize="13"/>
+
+                            <Label Grid.Row="1"
+                                   Grid.Column="1"
+                                   Text="{Binding AdopterID, StringFormat='AdopterID: {0}'}"
+                                   TextColor="{StaticResource Muted}"
+                                   FontSize="13"
+                                   HorizontalTextAlignment="End"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

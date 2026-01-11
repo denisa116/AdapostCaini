@@ -1,0 +1,52 @@
+﻿@page
+@model AdapostCaini.Web.Pages.Adopters.CreateModel
+
+        @{
+        ViewData["Title"] = "Create";
+        }
+        
+        <h1>Create</h1>
+        
+    <h4>Adopter</h4>
+    <hr />
+    <div class="row">
+    <div class="col-md-4">
+    <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Adopter.FirstName" class="control-label"></label>
+                <input asp-for="Adopter.FirstName" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Adopter.FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Adopter.LastName" class="control-label"></label>
+                <input asp-for="Adopter.LastName" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Adopter.LastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Adopter.Email" class="control-label"></label>
+                <input asp-for="Adopter.Email" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Adopter.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Adopter.Phone" class="control-label"></label>
+                <input asp-for="Adopter.Phone" class="form-control" />
+                <span asp-validation-for="Adopter.Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

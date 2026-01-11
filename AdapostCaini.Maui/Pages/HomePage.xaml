@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AdapostCaini.Maui.Pages.HomePage"
+             Title="Adăpost de câini">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Border BackgroundColor="{StaticResource Card}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="🐶 Adăpost de câini"
+                           FontSize="26"
+                           FontAttributes="Bold" />
+                    <Label Text="Aplicație mobilă (MAUI) conectată la Web API"
+                           TextColor="{StaticResource Muted}"
+                           FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource Card}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Acțiuni rapide"
+                           FontAttributes="Bold"
+                           FontSize="16" />
+                    <Label Text="Gestionează datele din adăpost: câini, rase, cuști, adopții."
+                           TextColor="{StaticResource Muted}"
+                           FontSize="13" />
+
+                    <Button Text="🐾 Deschide Câini (CRUD)"
+                            Style="{StaticResource AccentButton}"
+                            Clicked="OnDogsClicked" />
+
+                    <Button Text="ℹ️ Despre aplicație"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="OnAboutClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{StaticResource Card}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Status sistem"
+                           FontAttributes="Bold"
+                           FontSize="16" />
+                    <Label Text="Web API: https://localhost:7085"
+                           TextColor="{StaticResource Muted}"
+                           FontSize="13" />
+                    <Label Text="Notificări: vor fi folosite la programări/adopții (reminder cu 1 zi înainte)."
+                           TextColor="{StaticResource Muted}"
+                           FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,51 @@
+﻿@page
+@model AdapostCaini.Web.Pages.MedicalRecords.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>MedicalRecord</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MedicalRecord.ID" />
+            <div class="form-group">
+                <label asp-for="MedicalRecord.VisitDate" class="control-label"></label>
+                <input asp-for="MedicalRecord.VisitDate" class="form-control" />
+                <span asp-validation-for="MedicalRecord.VisitDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="MedicalRecord.Procedure" class="control-label"></label>
+                <input asp-for="MedicalRecord.Procedure" class="form-control" aria-required="true"/>
+                <span asp-validation-for="MedicalRecord.Procedure" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MedicalRecord.VetName" class="control-label"></label>
+                <input asp-for="MedicalRecord.VetName" class="form-control" />
+                <span asp-validation-for="MedicalRecord.VetName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MedicalRecord.DogID" class="control-label"></label>
+                <select asp-for="MedicalRecord.DogID" class="form-control" asp-items="ViewBag.DogID" ></select>
+                <span asp-validation-for="MedicalRecord.DogID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
